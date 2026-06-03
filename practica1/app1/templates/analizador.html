@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Analizador de úmeros</h1>
+    <!--Inicia el formulario-->
+    <form method="POST">
+        {% csrf_token %}
+        <label>Ingrese los números separados por comas:</label>
+       <br>
+       <input type="text" name="numeros" placeholder="Ejemplo: 1,2,3,4,5" required>
+       <br><br>
+       <label>Seleccione una opción:</label>
+         <br>
+         <select name="opcion">
+            <option value="todos">Todos los números</option>
+            <option value="suma">Suma</option>
+            <option value="promedio">Promedio</option>
+            <option value="mayor">Número mayor</option>
+            <option value="menor">Número menor</option>
+            <option value="pares">Números pares</option>
+            <option value="impares">Números impares</option>
+            <option value="elevados_al_cuadrado">Números elevados al cuadrado</option>
+            <option value="divisibles_por_3">Números divisibles por 3</option>
+         </select>
+            <br><br>
+         <button type="submit">Analizar</button>
+    </form>
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+    {% if resultado %}
+    <div class="resultado">
+        <p>{{ resultado }}</p>
+    </div>
+    {% endif %}
+</body>
+</html>
